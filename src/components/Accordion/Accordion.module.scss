@@ -1,0 +1,45 @@
+.info-title {
+  font-weight: 500;
+}
+
+.button-element {
+  display: flex;
+  justify-content: space-between;
+}
+
+.container-width {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1em;
+  max-width: 900px;
+}
+
+.provision-heading {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 1em;
+}
+
+.alert-container,
+.provision-container,
+.terminal-container {
+  margin-top: 1em;
+}
+
+.terminal-container :global .MuiAccordionSummary-content {
+  justify-content: space-between;
+}
+
+.provision-container {
+  padding: 1em;
+}
+
+.button {
+  margin-right: 0.5em;
+}
+
+.provision-notice {
+  color: var(--mui-palette-grey-400);
+  text-align: center;
+}

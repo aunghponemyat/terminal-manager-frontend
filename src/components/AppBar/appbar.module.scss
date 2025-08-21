@@ -1,0 +1,56 @@
+.appbar {
+  max-width: 1536px;
+}
+
+.muibar {
+  background-color: #263c91;
+  margin-bottom: 2em;
+}
+
+.logo-name {
+  color: inherit;
+  font-weight: 700;
+  margin-right: 10em;
+  margin-left: -5em;
+  text-decoration: none;
+  padding-right: 2em;
+}
+
+.menu-bar {
+  flex-grow: 1;
+  margin-left: 2em;
+}
+
+.menu-settings {
+  flex-grow: 0;
+}
+
+.menu-dropdown {
+  margin-top: 50px;
+}
+
+.setting-icon {
+  padding: 0;
+}
+
+.setting-icon svg {
+  color: var(--mui-palette-common-white);
+}
+
+.logout-icon svg {
+  color: var(--mui-palette-error-main);
+}
+
+.appbar > .MuiToolbar-root {
+  // Target the toolbar inside your appbar
+  display: flex;
+  justify-content: space-between;
+  padding: 0;
+}
+
+@media (min-width: 56.25em) {
+  .logo-name,
+  .menu-bar {
+    display: flex;
+  }
+}

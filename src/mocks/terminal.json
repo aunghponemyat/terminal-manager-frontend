@@ -1,0 +1,15 @@
+{
+  "terminal": {
+    "_id": "649d045c29db0092855441d0",
+    "name": "YR1HT33X37",
+    "mac": "00-0E-C4-CE-16-08",
+    "tid": "000ec4ce1608",
+    "mgmt_ip": "172.24.61.37",
+    "rack": "1",
+    "location": "HRPN",
+    "api_key": "",
+    "status": "offline",
+    "created_on": "2023-06-29T04:11:08.039026Z",
+    "updated_on": "2023-06-29T04:11:08.039030Z"
+  }
+}

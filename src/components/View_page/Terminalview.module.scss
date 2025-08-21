@@ -1,0 +1,73 @@
+.input-field {
+  margin-top: 1em;
+}
+
+.table-heading {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 1em;
+}
+
+.alert {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.info-title {
+  font-weight: 500;
+}
+
+.button-element {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 1em;
+}
+
+.container-width {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1em;
+  max-width: 1500px;
+}
+
+.provision-heading {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-bottom: 1em;
+}
+
+.alert-container,
+.provision-container,
+.terminal-container {
+  margin-top: 1em;
+}
+
+.terminal-container :global .MuiAccordionSummary-content {
+  justify-content: space-between;
+}
+
+.provision-container {
+  padding: 1em;
+  max-height: 500px;
+  overflow-y: scroll;
+  border-style: ridge;
+  background-color: black;
+  color: #ffffff;
+}
+
+.button {
+  margin-right: 0.5em;
+}
+
+.provision-notice {
+  color: var(--mui-palette-grey-400);
+  text-align: center;
+}
+
+.provision-log {
+  text-align: left;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 600;
+}

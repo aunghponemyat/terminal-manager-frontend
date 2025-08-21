@@ -1,0 +1,71 @@
+image: devdocker-repo.frontiir.net/node:18-slim
+
+stages:
+  - test
+  - build
+  - build-image
+
+.template_build: &template_build
+  stage: build-image
+  image:
+    name: gcr.io/kaniko-project/executor:debug
+    entrypoint: [""]
+  variables:
+    TARGET_IMAGE_NAME: ""
+    TARGET_IMAGE_TAG: ""
+    TARGET_DOCKERFILE: ""
+  script:
+    - echo ${DOCKER_CFG} > /kaniko/.docker/config.json
+    - export DOCKER_IMAGE="$REGISTRY_FRONTIIR/$TARGET_IMAGE_NAME:$TARGET_IMAGE_TAG"
+    - export DOCKER_FILE="$CI_PROJECT_DIR/$TARGET_DOCKERFILE"
+    - echo "Building Docker container image [ $DOCKER_IMAGE ]..."
+    - echo "Target Dockerfile --> [ $DOCKER_FILE ]"
+    - >-
+      /kaniko/executor
+      --context $CI_PROJECT_DIR
+      --dockerfile $DOCKER_FILE
+      --destination $DOCKER_IMAGE
+      --skip-tls-verify
+      --cache=true
+      --cleanup
+
+test:
+  stage: test
+  script:
+    - npm install -g npm@latest
+    - npm ci
+    - npm run test
+  coverage: /All files[^|]*\|[^|]*\s+([\d\.]+)/
+  artifacts:
+    when: always
+    paths:
+      - $CI_PROJECT_DIR/junit.xml
+    reports:
+      cobertura: coverage/cobertura-coverage.xml
+      junit: $CI_PROJECT_DIR/junit.xml
+  only:
+    - /\d+(-\w+)+(-\w+)?/
+    - develop
+    - merge_requests
+    - tags
+
+build:
+  stage: build
+  script:
+    - npm install -g npm@latest
+    - npm ci
+    - npm run build
+  only:
+    - develop
+    - merge_requests
+    - tags
+
+build-image-tag:
+  <<: *template_build
+  variables:
+    TARGET_IMAGE_NAME: "$CI_PROJECT_PATH"
+    TARGET_IMAGE_TAG: "$CI_COMMIT_TAG"
+    TARGET_DOCKERFILE: Dockerfile
+  only:
+    refs:
+      - tags
